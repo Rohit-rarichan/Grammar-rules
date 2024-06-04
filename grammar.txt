@@ -1,0 +1,96 @@
+{
+Routine
+1 [Person] starts their day at UC Irvine with [MorningActivity] , then attends [MorningClass] , followed by [AfternoonActivity] , and ends the day with [EveningActivity] .
+}
+
+{
+Person
+2 Sarah
+2 Michael
+1 Emma
+1 Alex
+}
+
+{
+MorningActivity
+3 grabbing breakfast at [FoodLocation]
+2 working out at the ARC
+2 studying at Langson Library
+2 [MorningActivity] , followed by [MorningActivity]
+1 attending a club meeting at [Location]
+1 meeting with a professor at [StudyLocation]
+}
+
+{
+FoodLocation
+3 Brandywine
+2 Anteatery
+2 Zot N Go
+1 Starbucks
+}
+
+{
+MorningClass
+3 [CoursePrefix] [CourseNumber]
+2 [CoursePrefix] [CourseNumber]
+2 [CoursePrefix] [CourseNumber]
+2 [CoursePrefix] [CourseNumber] along with [MorningClass]
+1 [CoursePrefix] [CourseNumber]
+1 [CoursePrefix] [CourseNumber]
+}
+
+{
+CoursePrefix
+2 BIO
+2 ICS
+1 PSYCH
+1 ENG
+1 ECON
+}
+
+{
+CourseNumber
+2 1A
+2 31
+1 40
+1 21
+1 51
+}
+
+{
+AfternoonActivity
+3 having lunch at the Student Center
+2 working on a group project at [StudyLocation]
+2 attending office hours at [StudyLocation]
+2 [AfternoonActivity] and [AfternoonActivity]
+1 exploring the campus
+1 participating in a study session at Langson Library
+}
+
+{
+StudyLocation
+2 Starbucks
+2 Aldrich Hall
+1 Gateway Study Center
+1 Langson Library
+}
+
+{
+EveningActivity
+3 having dinner at the Anteatery
+2 attending a campus event at [Location]
+2 studying at Langson Library
+2 [EveningActivity] and [EveningActivity]
+1 meeting friends at [Location]
+1 relaxing at the dorms
+}
+
+{
+Location
+2 Student Center
+2 Bren Events Center
+1 The Hill
+1 Gateway Plaza
+1 Aldrich Park
+1 ARC
+}
