@@ -65,5 +65,19 @@ class Option:
                terminal = Terminal(symbol)
                yield from terminal.generate_fragment()
 
-
+class Terminal:
+   def __init__(self, symbol: str):
+       self.symbol = symbol
+   def generate_fragment(self):
+       '''yields symbol of the Terminal object'''
+       yield self.symbol
+class Variable:
+   def __init__(self, variable: str, rule_dict: dict):
+       self.variable = variable
+       self.rule_dict = rule_dict
+   def generate_fragment(self):
+       '''calls generate fragment method of Rule object taken from finding
+            that variable in rule_dict'''
+       rule = Rule(self.rule_dict[self.variable], self.rule_dict)
+       yield from rule.generate_fragment()
 
