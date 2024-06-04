@@ -8,7 +8,7 @@ import unittest
 from project4 import run_program
 from grammar import Grammar, Rule, Option, Variable, Terminal
 from file_reader import create_rules_list, create_rules_dictionary
-
+from test_doubles import FakeRule
 
 class TestReadingFileWithTempFile(unittest.TestCase):
     def setUp(self):
@@ -79,3 +79,39 @@ class TestGrammarWithTestDoubles(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()) as output:
             run_program(rule_dict, num_of_lines, start_variable)
         self.assertEqual(output.getvalue(), 'Boo is fulfilled today\nBoo is fulfilled today\n')
+
+
+    class TestRandomWithTestDoubles(unittest.TestCase):
+        def test_rule_separates_options_and_weights_correctly(self):
+            list_of_options = ['3 happy', '3 perfect', '1 relaxing', '1 fulfilled', '2 excited']
+            rule = FakeRule(list_of_options)
+            new_list = [['happy'], ['perfect'], ['relaxing'], ['fulfilled'], ['excited']]
+            self.assertEqual(rule.list_of_options, new_list)
+
+        def test_rule_calculates_total_weight_correctly(self):
+            list_of_options = ['3 happy', '3 perfect', '1 relaxing', '1 fulfilled', '2 excited']
+            rule = FakeRule(list_of_options)
+            total_weight = 10
+            self.assertEqual(rule.total_weight, total_weight)
+
+        def test_rule_returns_weighted_list_correctly(self):
+            list_of_options = ['3 happy', '3 perfect', '1 relaxing', '1 fulfilled', '2 excited']
+            rule = FakeRule(list_of_options)
+            weighted_list = [['happy'], ['happy'], ['happy'], ['perfect'], ['perfect'], ['perfect'],
+                             ['relaxing'], ['fulfilled'], ['excited'], ['excited']]
+            self.assertEqual(rule.pick_option(), weighted_list)
+
+        def test_rule_picks_option_within_list_correctly(self):
+            list_of_options = ['3 happy', '3 perfect', '1 relaxing', '1 fulfilled', '2 excited']
+            rule = FakeRule(list_of_options)
+            inside = rule.option in rule.list_of_options
+            self.assertEqual(inside, True)
+
+        def test_rule_test_double_returns_correct_option(self):
+            list_of_options = ['3 happy', '3 perfect', '1 relaxing', '1 fulfilled', '2 excited']
+            rule = FakeRule(list_of_options)
+            self.assertEqual(rule.option, ['happy'])
+
+
+    if __name__ == '__main__':
+        unittest.main()
